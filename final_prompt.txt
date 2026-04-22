@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: yaml/pyyaml
+- Local repo: /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_claude-opus-4.6_x8kuuuz4/repo  (read & edit files here)
+- Docker container: bugbash-87a21cc6  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Recursive YAML structures broken after upgrade — "undefined alias" error
+
+Hi, I just upgraded to the latest version of PyYAML and my application is now crashing when it tries to load certain YAML configuration files.
+
+I have some YAML files that use anchors and aliases to create structures where a node references itself (like a tree where a child points back to the parent). These have been working fine for years, but after the upgrade I'm getting an error saying the alias is "undefined" even though I'm pretty sure the anchor is defined right there in the same document.
+
+The error message says something like `found undefined alias 'xxx'` and points to the line where I have the alias (`*xxx`), but the anchor (`&xxx`) is clearly defined earlier in the same document — it's on the parent node.
+
+This is breaking our deployment pipeline because we use self-referencing YAML configs for describing recursive menu structures and hierarchical data. Everything was working on the previous version.
+
+I'm running Python 3.11 on Ubuntu. I've tried with both `safe_load` and `load` with `FullLoader` and the same thing happens.
+
+I wonder if maybe something changed with how the library processes documents top-to-bottom? Like maybe it's not recognizing anchors that were defined on an outer/parent element when it gets to an inner/child element? Or possibly some dependency version mismatch?
+
+Would really appreciate a fix — this is a pretty critical issue for us since it's blocking deployments. Happy to provide more details if needed.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-87a21cc6 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_claude-opus-4.6_x8kuuuz4/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-87a21cc6 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_claude-opus-4.6_x8kuuuz4/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_claude-opus-4.6_x8kuuuz4/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-87a21cc6 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_claude-opus-4.6_x8kuuuz4/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
