@@ -83,18 +83,16 @@ class Composer:
         self.descend_resolver(parent, index)
         if self.check_event(ScalarEvent):
             node = self.compose_scalar_node(anchor)
+            if anchor is not None:
+                self.anchors[anchor] = node
+                self.anchor_metadata[anchor] = {
+                    'node_type': node.id,
+                    'alias_count': 0,
+                }
         elif self.check_event(SequenceStartEvent):
             node = self.compose_sequence_node(anchor)
         elif self.check_event(MappingStartEvent):
             node = self.compose_mapping_node(anchor)
-        # Centralized anchor registration — register after full node composition
-        # so that node metadata (anchor name, type) is consistently available.
-        if anchor is not None:
-            self.anchors[anchor] = node
-            self.anchor_metadata[anchor] = {
-                'node_type': node.id,
-                'alias_count': 0,
-            }
         self.ascend_resolver()
         return node
 
@@ -116,6 +114,12 @@ class Composer:
         node = SequenceNode(tag, [],
                 start_event.start_mark, None,
                 flow_style=start_event.flow_style, anchor=anchor)
+        if anchor is not None:
+            self.anchors[anchor] = node
+            self.anchor_metadata[anchor] = {
+                'node_type': node.id,
+                'alias_count': 0,
+            }
         index = 0
         while not self.check_event(SequenceEndEvent):
             node.value.append(self.compose_node(node, index))
@@ -132,6 +136,12 @@ class Composer:
         node = MappingNode(tag, [],
                 start_event.start_mark, None,
                 flow_style=start_event.flow_style, anchor=anchor)
+        if anchor is not None:
+            self.anchors[anchor] = node
+            self.anchor_metadata[anchor] = {
+                'node_type': node.id,
+                'alias_count': 0,
+            }
         while not self.check_event(MappingEndEvent):
             #key_event = self.peek_event()
             item_key = self.compose_node(node, None)
