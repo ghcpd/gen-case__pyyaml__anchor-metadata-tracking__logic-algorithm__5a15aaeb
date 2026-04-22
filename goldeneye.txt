@@ -1,0 +1,1529 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `1f632d82-a798-4e1e-b2f6-1b19659cbee7`  
+> - **Started:** 4/22/2026, 5:39:00 AM  
+> - **Duration:** 2m 0s  
+> - **Exported:** 4/22/2026, 5:41:01 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_88ea8486.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_88ea8486.txt.**
+
+/tmp/prompt_88ea8486.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: yaml/pyyaml
+7. - Local repo: /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo  (read & edit files here)
+8. - Docker container: bugbash-13efe0fa  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Recursive YAML structures broken after upgrade — "undefined alias" error
+12. 
+13. Hi, I just upgraded to the latest version of PyYAML and my application is now crashing when it tries to load certain YAML configuration files.
+14. 
+15. I have some YAML files that use anchors and aliases to create structures where a node references itself (like a tree where a child points back to the parent). These have been working fine for years, but after the upgrade I'm getting an error saying the alias is "undefined" even though I'm pretty sure the anchor is defined right there in the same document.
+16. 
+17. The error message says something like `found undefined alias 'xxx'` and points to the line where I have the alias (`*xxx`), but the anchor (`&xxx`) is clearly defined earlier in the same document — it's on the parent node.
+18. 
+19. This is breaking our deployment pipeline because we use self-referencing YAML configs for describing recursive menu structures and hierarchical data. Everything was working on the previous version.
+20. 
+21. I'm running Python 3.11 on Ubuntu. I've tried with both `safe_load` and `load` with `FullLoader` and the same thing happens.
+22. 
+23. I wonder if maybe something changed with how the library processes documents top-to-bottom? Like maybe it's not recognizing anchors that were defined on an outer/parent element when it gets to an inner/child element? Or possibly some dependency version mismatch?
+24. 
+25. Would really appreciate a fix — this is a pretty critical issue for us since it's blocking deployments. Happy to provide more details if needed.
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-13efe0fa bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-13efe0fa bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-13efe0fa bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todo",
+  "query": "INSERT OR IGNORE INTO todos (id, title, description, status) VALUES ('fix-recursive-alias', 'Fix recursive alias loading', 'Investigate and patch anchor/alias handling regression causing undefined alias errors for recursive YAML structures.', 'in_progress'); SELECT id, status FROM todos;"
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. INSERT
+   1 row(s) inserted. Last inserted row ID: 1.
+
+2. SELECT
+   1 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | fix-recursive-alias | in_progress |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "undefined alias|anchors\\s*=\\s*\\{|anchor",
+  "path": "/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>116 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:    cdef object anchors
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            value = PyUnicode_FromYamlString(token.data.anchor.value)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyUnicode_FromYamlString(event.data.alias.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            return AliasEvent(anchor, start_mark, end_mark)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if event.data.scalar.anchor != NULL:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor = PyUnicode_FromYamlString(event.data.scalar.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            return ScalarEvent(anchor, tag,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if event.data.sequence_start.anchor != NULL:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor = PyUnicode_FromYamlString(event.data.sequence_start.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            return SequenceStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if event.data.mapping_start.anchor != NULL:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor = PyUnicode_FromYamlString(event.data.mapping_start.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            return MappingStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyUnicode_FromYamlString(self.parsed_event.data.alias.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if anchor not in self.anchors:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                raise ComposerError(None, None, u"found undefined alias", mark)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            return self.anchors[anchor]
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                and self.parsed_event.data.scalar.anchor != NULL:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyUnicode_FromYamlString(self.parsed_event.data.scalar.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                and self.parsed_event.data.sequence_start.anchor != NULL:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyUnicode_FromYamlString(self.parsed_event.data.sequence_start.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                and self.parsed_event.data.mapping_start.anchor != NULL:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyUnicode_FromYamlString(self.parsed_event.data.mapping_start.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        if anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if anchor in self.anchors:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                raise ComposerError(u"found duplicate anchor; first occurrence",
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                        self.anchors[anchor].start_mark, u"second occurrence", mark)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            node = self._compose_scalar_node(anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            node = self._compose_sequence_node(anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            node = self._compose_mapping_node(anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:    cdef _compose_scalar_node(self, object anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        if anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            self.anchors[anchor] = node
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:    cdef _compose_sequence_node(self, object anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        if anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            self.anchors[anchor] = node
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:    cdef _compose_mapping_node(self, object anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        if anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            self.anchors[anchor] = node
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:    cdef object anchors
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        cdef yaml_char_t *anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = NULL
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor_object = event_object.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if PyUnicode_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor_object = PyUnicode_AsUTF8String(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if not PyBytes_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                raise TypeError(u"anchor must be a string")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyBytes_AS_Yaml_STRING(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if yaml_alias_event_initialize(event, anchor) == 0:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = NULL
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor_object = event_object.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if anchor_object is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if PyUnicode_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    anchor_object = PyUnicode_AsUTF8String(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if not PyBytes_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    raise TypeError(u"anchor must be a string")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor = PyBytes_AS_Yaml_STRING(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if yaml_scalar_event_initialize(event, anchor, tag, value, length,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = NULL
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor_object = event_object.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if anchor_object is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if PyUnicode_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    anchor_object = PyUnicode_AsUTF8String(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if not PyBytes_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    raise TypeError(u"anchor must be a string")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor = PyBytes_AS_Yaml_STRING(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if yaml_sequence_start_event_initialize(event, anchor, tag,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = NULL
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor_object = event_object.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if anchor_object is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if PyUnicode_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    anchor_object = PyUnicode_AsUTF8String(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if not PyBytes_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    raise TypeError(u"anchor must be a string")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor = PyBytes_AS_Yaml_STRING(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if yaml_mapping_start_event_initialize(event, anchor, tag,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        self._anchor_node(node)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:    cdef int _anchor_node(self, object node) except 0:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        if node in self.anchors:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if self.anchors[node] is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                self.anchors[node] = u"id%03d" % self.last_alias_id
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            self.anchors[node] = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    self._anchor_node(item)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    self._anchor_node(key)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                    self._anchor_node(value)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        cdef yaml_char_t *anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        anchor_object = self.anchors[node]
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        anchor = NULL
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:        if anchor_object is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if PyUnicode_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                anchor_object = PyUnicode_AsUTF8String(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if not PyBytes_CheckExact(anchor_object):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                raise TypeError(u"anchor must be a string")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            anchor = PyBytes_AS_Yaml_STRING(anchor_object)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:            if yaml_alias_event_initialize(&event, anchor) == 0:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if yaml_scalar_event_initialize(&event, anchor, tag, value, length,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if yaml_sequence_start_event_initialize(&event, anchor, tag,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx:                if yaml_mapping_start_event_initialize(&event, anchor, tag,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:    ctypedef struct _yaml_token_anchor_data_t:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:        _yaml_token_anchor_data_t anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:        char *anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:        char *anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:        char *anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:        char *anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:    int yaml_alias_event_initialize(yaml_event_t *event, yaml_char_t *anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:            yaml_char_t *anchor, yaml_char_t *tag, yaml_char_t *value, int length,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:            yaml_char_t *anchor, yaml_char_t *tag, int implicit, yaml_sequence_style_t style)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pxd:            yaml_char_t *anchor, yaml_char_t *tag, int implicit, yaml_mapping_style_t style)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "undefined alias|anchors\\s*=\\s*\\{|anchor",
+  "path": "/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>106 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        self.anchor_metadata = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        self.anchor_metadata = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            anchor = event.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            if anchor not in self.anchors:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                raise ComposerError(None, None, "found undefined alias %r"
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                        % anchor, event.start_mark)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            # Track alias usage in anchor metadata
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            if anchor in self.anchor_metadata:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                self.anchor_metadata[anchor]['alias_count'] += 1
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            return self.anchors[anchor]
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        anchor = event.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        if anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            if anchor in self.anchors:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                raise ComposerError("found duplicate anchor %r; first occurrence"
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                        % anchor, self.anchors[anchor].start_mark,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            node = self.compose_scalar_node(anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            node = self.compose_sequence_node(anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            node = self.compose_mapping_node(anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        # Centralized anchor registration — register after full node composition
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        # so that node metadata (anchor name, type) is consistently available.
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        if anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            self.anchors[anchor] = node
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            self.anchor_metadata[anchor] = {
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:    def compose_scalar_node(self, anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                anchor=anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:    def compose_sequence_node(self, anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                flow_style=start_event.flow_style, anchor=anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:    def compose_mapping_node(self, anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                flow_style=start_event.flow_style, anchor=anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        # Prepared anchor and tag.
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        self.prepared_anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            self.process_anchor('&')
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if self.event.anchor is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            raise EmitterError("anchor is not specified for alias")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        self.process_anchor('*')
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        return (isinstance(event, ScalarEvent) and event.anchor is None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if isinstance(self.event, NodeEvent) and self.event.anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            if self.prepared_anchor is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:                self.prepared_anchor = self.prepare_anchor(self.event.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            length += len(self.prepared_anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:    def process_anchor(self, indicator):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if self.event.anchor is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            self.prepared_anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if self.prepared_anchor is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            self.prepared_anchor = self.prepare_anchor(self.event.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if self.prepared_anchor:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            self.write_indicator(indicator+self.prepared_anchor, True)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        self.prepared_anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:    def prepare_anchor(self, anchor):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if not anchor:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            raise EmitterError("anchor must not be empty")
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        for ch in anchor:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:                raise EmitterError("invalid character %r in the anchor: %r"
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:                        % (ch, anchor))
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        return anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:        # Is it an anchor?
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:            return self.fetch_anchor()
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:        self.tokens.append(self.scan_anchor(AliasToken))
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:    def fetch_anchor(self):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:        self.tokens.append(self.scan_anchor(AnchorToken))
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:    def scan_anchor(self, TokenClass):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:        # The specification does not restrict characters for anchors and
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/scanner.py:            name = 'anchor'
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        attributes = [key for key in ['anchor', 'tag', 'implicit', 'value']
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:    def __init__(self, anchor, start_mark=None, end_mark=None):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:    def __init__(self, anchor, tag, implicit, start_mark=None, end_mark=None,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:    def __init__(self, anchor, tag, implicit, value,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        self.last_anchor_id = 0
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        self.anchor_node(node)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        self.anchors = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        self.last_anchor_id = 0
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:    def anchor_node(self, node):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        if node in self.anchors:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:            if self.anchors[node] is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:                self.anchors[node] = self.generate_anchor(node)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:            self.anchors[node] = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:                    self.anchor_node(item)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:                    self.anchor_node(key)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:                    self.anchor_node(value)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:    def generate_anchor(self, node):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        self.last_anchor_id += 1
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        return self.ANCHOR_TEMPLATE % self.last_anchor_id
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/serializer.py:        alias = self.anchors[node]
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/tokens.py:    id = '<anchor>'
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:            start_mark=None, end_mark=None, style=None, anchor=None):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:            start_mark=None, end_mark=None, flow_style=None, anchor=None):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:            anchor = None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                anchor = token.value
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    anchor = token.value
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                event = SequenceStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    event = ScalarEvent(anchor, tag, implicit, token.value,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    event = SequenceStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    event = MappingStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    event = SequenceStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    event = MappingStartEvent(anchor, tag, implicit,
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                elif anchor is not None or tag is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    # Empty scalars are allowed even if a tag or an anchor is
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/parser.py:                    event = ScalarEvent(anchor, tag, (implicit, False), '',
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+I found the regression path and am patching the anchor handling now.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py.**
+
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py (lines 1-220)
+
+<details>
+<summary>148 lines</summary>
+
+```
+1. 
+2. __all__ = ['Composer', 'ComposerError']
+3. 
+4. from .error import MarkedYAMLError
+5. from .events import *
+6. from .nodes import *
+7. 
+8. class ComposerError(MarkedYAMLError):
+9.     pass
+10. 
+11. class Composer:
+12. 
+13.     def __init__(self):
+14.         self.anchors = {}
+15.         self.anchor_metadata = {}
+16. 
+17.     def check_node(self):
+18.         # Drop the STREAM-START event.
+19.         if self.check_event(StreamStartEvent):
+20.             self.get_event()
+21. 
+22.         # If there are more documents available?
+23.         return not self.check_event(StreamEndEvent)
+24. 
+25.     def get_node(self):
+26.         # Get the root node of the next document.
+27.         if not self.check_event(StreamEndEvent):
+28.             return self.compose_document()
+29. 
+30.     def get_single_node(self):
+31.         # Drop the STREAM-START event.
+32.         self.get_event()
+33. 
+34.         # Compose a document if the stream is not empty.
+35.         document = None
+36.         if not self.check_event(StreamEndEvent):
+37.             document = self.compose_document()
+38. 
+39.         # Ensure that the stream contains no more documents.
+40.         if not self.check_event(StreamEndEvent):
+41.             event = self.get_event()
+42.             raise ComposerError("expected a single document in the stream",
+43.                     document.start_mark, "but found another document",
+44.                     event.start_mark)
+45. 
+46.         # Drop the STREAM-END event.
+47.         self.get_event()
+48. 
+49.         return document
+50. 
+51.     def compose_document(self):
+52.         # Drop the DOCUMENT-START event.
+53.         self.get_event()
+54. 
+55.         # Compose the root node.
+56.         node = self.compose_node(None, None)
+57. 
+58.         # Drop the DOCUMENT-END event.
+59.         self.get_event()
+60. 
+61.         self.anchors = {}
+62.         self.anchor_metadata = {}
+63.         return node
+64. 
+65.     def compose_node(self, parent, index):
+66.         if self.check_event(AliasEvent):
+67.             event = self.get_event()
+68.             anchor = event.anchor
+69.             if anchor not in self.anchors:
+70.                 raise ComposerError(None, None, "found undefined alias %r"
+71.                         % anchor, event.start_mark)
+72.             # Track alias usage in anchor metadata
+73.             if anchor in self.anchor_metadata:
+74.                 self.anchor_metadata[anchor]['alias_count'] += 1
+75.             return self.anchors[anchor]
+76.         event = self.peek_event()
+77.         anchor = event.anchor
+78.         if anchor is not None:
+79.             if anchor in self.anchors:
+80.                 raise ComposerError("found duplicate anchor %r; first occurrence"
+81.                         % anchor, self.anchors[anchor].start_mark,
+82.                         "second occurrence", event.start_mark)
+83.         self.descend_resolver(parent, index)
+84.         if self.check_event(ScalarEvent):
+85.             node = self.compose_scalar_node(anchor)
+86.         elif self.check_event(SequenceStartEvent):
+87.             node = self.compose_sequence_node(anchor)
+88.         elif self.check_event(MappingStartEvent):
+89.             node = self.compose_mapping_node(anchor)
+90.         # Centralized anchor registration — register after full node composition
+91.         # so that node metadata (anchor name, type) is consistently available.
+92.         if anchor is not None:
+93.             self.anchors[anchor] = node
+94.             self.anchor_metadata[anchor] = {
+95.                 'node_type': node.id,
+96.                 'alias_count': 0,
+97.             }
+98.         self.ascend_resolver()
+99.         return node
+100. 
+101.     def compose_scalar_node(self, anchor):
+102.         event = self.get_event()
+103.         tag = event.tag
+104.         if tag is None or tag == '!':
+105.             tag = self.resolve(ScalarNode, event.value, event.implicit)
+106.         node = ScalarNode(tag, event.value,
+107.                 event.start_mark, event.end_mark, style=event.style,
+108.                 anchor=anchor)
+109.         return node
+110. 
+111.     def compose_sequence_node(self, anchor):
+112.         start_event = self.get_event()
+113.         tag = start_event.tag
+114.         if tag is None or tag == '!':
+115.             tag = self.resolve(SequenceNode, None, start_event.implicit)
+116.         node = SequenceNode(tag, [],
+117.                 start_event.start_mark, None,
+118.                 flow_style=start_event.flow_style, anchor=anchor)
+119.         index = 0
+120.         while not self.check_event(SequenceEndEvent):
+121.             node.value.append(self.compose_node(node, index))
+122.             index += 1
+123.         end_event = self.get_event()
+124.         node.end_mark = end_event.end_mark
+125.         return node
+126. 
+127.     def compose_mapping_node(self, anchor):
+128.         start_event = self.get_event()
+129.         tag = start_event.tag
+130.         if tag is None or tag == '!':
+131.             tag = self.resolve(MappingNode, None, start_event.implicit)
+132.         node = MappingNode(tag, [],
+133.                 start_event.start_mark, None,
+134.                 flow_style=start_event.flow_style, anchor=anchor)
+135.         while not self.check_event(MappingEndEvent):
+136.             #key_event = self.peek_event()
+137.             item_key = self.compose_node(node, None)
+138.             #if item_key in node.value:
+139.             #    raise ComposerError("while composing a mapping", start_event.start_mark,
+140.             #            "found duplicate key", key_event.start_mark)
+141.             item_value = self.compose_node(node, item_key)
+142.             #node.value[item_key] = item_value
+143.             node.value.append((item_key, item_value))
+144.         end_event = self.get_event()
+145.         node.end_mark = end_event.end_mark
+146.         return node
+147. 
+148.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx.**
+
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/yaml/_yaml.pyx (lines 650-780)
+
+<details>
+<summary>131 lines</summary>
+
+```
+650.             if event_class is choice:
+651.                 return True
+652.         return False
+653. 
+654.     def check_node(self):
+655.         self._parse_next_event()
+656.         if self.parsed_event.type == YAML_STREAM_START_EVENT:
+657.             yaml_event_delete(&self.parsed_event)
+658.             self._parse_next_event()
+659.         if self.parsed_event.type != YAML_STREAM_END_EVENT:
+660.             return True
+661.         return False
+662. 
+663.     def get_node(self):
+664.         self._parse_next_event()
+665.         if self.parsed_event.type != YAML_STREAM_END_EVENT:
+666.             return self._compose_document()
+667. 
+668.     def get_single_node(self):
+669.         self._parse_next_event()
+670.         yaml_event_delete(&self.parsed_event)
+671.         self._parse_next_event()
+672.         document = None
+673.         if self.parsed_event.type != YAML_STREAM_END_EVENT:
+674.             document = self._compose_document()
+675.         self._parse_next_event()
+676.         if self.parsed_event.type != YAML_STREAM_END_EVENT:
+677.             mark = Mark(self.stream_name,
+678.                     self.parsed_event.start_mark.index,
+679.                     self.parsed_event.start_mark.line,
+680.                     self.parsed_event.start_mark.column,
+681.                     None, None)
+682.             raise ComposerError(u"expected a single document in the stream",
+683.                     document.start_mark, u"but found another document", mark)
+684.         return document
+685. 
+686.     cdef object _compose_document(self):
+687.         yaml_event_delete(&self.parsed_event)
+688.         node = self._compose_node(None, None)
+689.         self._parse_next_event()
+690.         yaml_event_delete(&self.parsed_event)
+691.         self.anchors = {}
+692.         return node
+693. 
+694.     cdef object _compose_node(self, object parent, object index):
+695.         self._parse_next_event()
+696.         if self.parsed_event.type == YAML_ALIAS_EVENT:
+697.             anchor = PyUnicode_FromYamlString(self.parsed_event.data.alias.anchor)
+698.             if anchor not in self.anchors:
+699.                 mark = Mark(self.stream_name,
+700.                         self.parsed_event.start_mark.index,
+701.                         self.parsed_event.start_mark.line,
+702.                         self.parsed_event.start_mark.column,
+703.                         None, None)
+704.                 raise ComposerError(None, None, u"found undefined alias", mark)
+705.             yaml_event_delete(&self.parsed_event)
+706.             return self.anchors[anchor]
+707.         anchor = None
+708.         if self.parsed_event.type == YAML_SCALAR_EVENT  \
+709.                 and self.parsed_event.data.scalar.anchor != NULL:
+710.             anchor = PyUnicode_FromYamlString(self.parsed_event.data.scalar.anchor)
+711.         elif self.parsed_event.type == YAML_SEQUENCE_START_EVENT    \
+712.                 and self.parsed_event.data.sequence_start.anchor != NULL:
+713.             anchor = PyUnicode_FromYamlString(self.parsed_event.data.sequence_start.anchor)
+714.         elif self.parsed_event.type == YAML_MAPPING_START_EVENT    \
+715.                 and self.parsed_event.data.mapping_start.anchor != NULL:
+716.             anchor = PyUnicode_FromYamlString(self.parsed_event.data.mapping_start.anchor)
+717.         if anchor is not None:
+718.             if anchor in self.anchors:
+719.                 mark = Mark(self.stream_name,
+720.                         self.parsed_event.start_mark.index,
+721.                         self.parsed_event.start_mark.line,
+722.                         self.parsed_event.start_mark.column,
+723.                         None, None)
+724.                 raise ComposerError(u"found duplicate anchor; first occurrence",
+725.                         self.anchors[anchor].start_mark, u"second occurrence", mark)
+726.         self.descend_resolver(parent, index)
+727.         if self.parsed_event.type == YAML_SCALAR_EVENT:
+728.             node = self._compose_scalar_node(anchor)
+729.         elif self.parsed_event.type == YAML_SEQUENCE_START_EVENT:
+730.             node = self._compose_sequence_node(anchor)
+731.         elif self.parsed_event.type == YAML_MAPPING_START_EVENT:
+732.             node = self._compose_mapping_node(anchor)
+733.         self.ascend_resolver()
+734.         return node
+735. 
+736.     cdef _compose_scalar_node(self, object anchor):
+737.         start_mark = Mark(self.stream_name,
+738.                 self.parsed_event.start_mark.index,
+739.                 self.parsed_event.start_mark.line,
+740.                 self.parsed_event.start_mark.column,
+741.                 None, None)
+742.         end_mark = Mark(self.stream_name,
+743.                 self.parsed_event.end_mark.index,
+744.                 self.parsed_event.end_mark.line,
+745.                 self.parsed_event.end_mark.column,
+746.                 None, None)
+747.         value = PyUnicode_DecodeUTF8(<char *>self.parsed_event.data.scalar.value,
+748.                 self.parsed_event.data.scalar.length, 'strict')
+749.         plain_implicit = False
+750.         if self.parsed_event.data.scalar.plain_implicit == 1:
+751.             plain_implicit = True
+752.         quoted_implicit = False
+753.         if self.parsed_event.data.scalar.quoted_implicit == 1:
+754.             quoted_implicit = True
+755.         if self.parsed_event.data.scalar.tag == NULL    \
+756.                 or (self.parsed_event.data.scalar.tag[0] == c'!'
+757.                         and self.parsed_event.data.scalar.tag[1] == c'\0'):
+758.             tag = self.resolve(ScalarNode, value, (plain_implicit, quoted_implicit))
+759.         else:
+760.             tag = PyUnicode_FromYamlString(self.parsed_event.data.scalar.tag)
+761.         style = None
+762.         if self.parsed_event.data.scalar.style == YAML_PLAIN_SCALAR_STYLE:
+763.             style = u''
+764.         elif self.parsed_event.data.scalar.style == YAML_SINGLE_QUOTED_SCALAR_STYLE:
+765.             style = u'\''
+766.         elif self.parsed_event.data.scalar.style == YAML_DOUBLE_QUOTED_SCALAR_STYLE:
+767.             style = u'"'
+768.         elif self.parsed_event.data.scalar.style == YAML_LITERAL_SCALAR_STYLE:
+769.             style = u'|'
+770.         elif self.parsed_event.data.scalar.style == YAML_FOLDED_SCALAR_STYLE:
+771.             style = u'>'
+772.         node = ScalarNode(tag, value, start_mark, end_mark, style)
+773.         if anchor is not None:
+774.             self.anchors[anchor] = node
+775.         yaml_event_delete(&self.parsed_event)
+776.         return node
+777. 
+778.     cdef _compose_sequence_node(self, object anchor):
+779.         cdef int index
+780.         start_mark = Mark(self.stream_name,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py.**
+
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py (lines 1-120)
+
+<details>
+<summary>52 lines</summary>
+
+```
+1. 
+2. class Node(object):
+3.     def __init__(self, tag, value, start_mark, end_mark):
+4.         self.tag = tag
+5.         self.value = value
+6.         self.start_mark = start_mark
+7.         self.end_mark = end_mark
+8.     def __repr__(self):
+9.         value = self.value
+10.         #if isinstance(value, list):
+11.         #    if len(value) == 0:
+12.         #        value = '<empty>'
+13.         #    elif len(value) == 1:
+14.         #        value = '<1 item>'
+15.         #    else:
+16.         #        value = '<%d items>' % len(value)
+17.         #else:
+18.         #    if len(value) > 75:
+19.         #        value = repr(value[:70]+u' ... ')
+20.         #    else:
+21.         #        value = repr(value)
+22.         value = repr(value)
+23.         return '%s(tag=%r, value=%s)' % (self.__class__.__name__, self.tag, value)
+24. 
+25. class ScalarNode(Node):
+26.     id = 'scalar'
+27.     def __init__(self, tag, value,
+28.             start_mark=None, end_mark=None, style=None, anchor=None):
+29.         self.tag = tag
+30.         self.value = value
+31.         self.start_mark = start_mark
+32.         self.end_mark = end_mark
+33.         self.style = style
+34.         self.anchor = anchor
+35. 
+36. class CollectionNode(Node):
+37.     def __init__(self, tag, value,
+38.             start_mark=None, end_mark=None, flow_style=None, anchor=None):
+39.         self.tag = tag
+40.         self.value = value
+41.         self.start_mark = start_mark
+42.         self.end_mark = end_mark
+43.         self.flow_style = flow_style
+44.         self.anchor = anchor
+45. 
+46. class SequenceNode(CollectionNode):
+47.     id = 'sequence'
+48. 
+49. class MappingNode(CollectionNode):
+50.     id = 'mapping'
+51. 
+52.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "anchor_metadata",
+  "path": "/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```diff
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/case_metadata.json:  "feature_keyword": "anchor_metadata_tracking",
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/case_metadata.json:  "patch": "diff --git a/lib/yaml/composer.py b/lib/yaml/composer.py\nindex 6d15cb4..ae28e7a 100644\n--- a/lib/yaml/composer.py\n+++ b/lib/yaml/composer.py\n@@ -12,6 +12,7 @@ class Composer:\n \n     def __init__(self):\n         self.anchors = {}\n+        self.anchor_metadata = {}\n \n     def check_node(self):\n         # Drop the STREAM-START event.\n@@ -58,6 +59,7 @@ class Composer:\n         self.get_event()\n \n         self.anchors = {}\n+        self.anchor_metadata = {}\n         return node\n \n     def compose_node(self, parent, index):\n@@ -67,6 +69,9 @@ class Composer:\n             if anchor not in self.anchors:\n                 raise ComposerError(None, None, \"found undefined alias %r\"\n                         % anchor, event.start_mark)\n+            # Track alias usage in anchor metadata\n+            if anchor in self.anchor_metadata:\n+                self.anchor_metadata[anchor]['alias_count'] += 1\n             return self.anchors[anchor]\n         event = self.peek_event()\n         anchor = event.anchor\n@@ -82,6 +87,14 @@ class Composer:\n             node = self.compose_sequence_node(anchor)\n         elif self.check_event(MappingStartEvent):\n             node = self.compose_mapping_node(anchor)\n+        # Centralized anchor registration — register after full node composition\n+        # so that node metadata (anchor name, type) is consistently available.\n+        if anchor is not None:\n+            self.anchors[anchor] = node\n+            self.anchor_metadata[anchor] = {\n+                'node_type': node.id,\n+                'alias_count': 0,\n+            }\n         self.ascend_resolver()\n         return node\n \n@@ -91,9 +104,8 @@ class Composer:\n         if tag is None or tag == '!':\n             tag = self.resolve(ScalarNode, event.value, event.implicit)\n         node = ScalarNode(tag, event.value,\n-                event.start_mark, event.end_mark, style=event.style)\n-        if anchor is not None:\n-            self.anchors[anchor] = node\n+                event.start_mark, event.end_mark, style=event.style,\n+                anchor=anchor)\n         return node\n \n     def compose_sequence_node(self, anchor):\n@@ -103,9 +115,7 @@ class Composer:\n             tag = self.resolve(SequenceNode, None, start_event.implicit)\n         node = SequenceNode(tag, [],\n                 start_event.start_mark, None,\n-                flow_style=start_event.flow_style)\n-        if anchor is not None:\n-            self.anchors[anchor] = node\n+                flow_style=start_event.flow_style, anchor=anchor)\n         index = 0\n         while not self.check_event(SequenceEndEvent):\n             node.value.append(self.compose_node(node, index))\n@@ -121,9 +131,7 @@ class Composer:\n             tag = self.resolve(MappingNode, None, start_event.implicit)\n         node = MappingNode(tag, [],\n                 start_event.start_mark, None,\n-                flow_style=start_event.flow_style)\n-        if anchor is not None:\n-            self.anchors[anchor] = node\n+                flow_style=start_event.flow_style, anchor=anchor)\n         while not self.check_event(MappingEndEvent):\n             #key_event = self.peek_event()\n             item_key = self.compose_node(node, None)\ndiff --git a/lib/yaml/nodes.py b/lib/yaml/nodes.py\nindex c4f070c..7bed0a0 100644\n--- a/lib/yaml/nodes.py\n+++ b/lib/yaml/nodes.py\n@@ -25,21 +25,23 @@ class Node(object):\n class ScalarNode(Node):\n     id = 'scalar'\n     def __init__(self, tag, value,\n-            start_mark=None, end_mark=None, style=None):\n+            start_mark=None, end_mark=None, style=None, anchor=None):\n         self.tag = tag\n         self.value = value\n         self.start_mark = start_mark\n         self.end_mark = end_mark\n         self.style = style\n+        self.anchor = anchor\n \n class CollectionNode(Node):\n     def __init__(self, tag, value,\n-            start_mark=None, end_mark=None, flow_style=None):\n+            start_mark=None, end_mark=None, flow_style=None, anchor=None):\n         self.tag = tag\n         self.value = value\n         self.start_mark = start_mark\n         self.end_mark = end_mark\n         self.flow_style = flow_style\n+        self.anchor = anchor\n \n class SequenceNode(CollectionNode):\n     id = 'sequence'\ndiff --git a/test_synthetic_2.py b/test_synthetic_2.py\nnew file mode 100644\nindex 0000000..00a5d20\n--- /dev/null\n+++ b/test_synthetic_2.py\n@@ -0,0 +1,20 @@\n+import yaml\n+import pytest\n+\n+\n+def test_recursive_mapping_with_self_reference():\n+    \"\"\"Verify that a mapping can reference itself via an anchor/alias pair.\n+\n+    A YAML document like:\n+        &anchor\n+        foo: *anchor\n+    defines a mapping anchored as 'anchor', with key 'foo' aliased back\n+    to the same mapping.  This must compose and construct without error,\n+    producing a recursive dict whose 'foo' value is the dict itself.\n+    \"\"\"\n+    yaml_input = \"&anchor\\nfoo: *anchor\\n\"\n+    result = yaml.load(yaml_input, Loader=yaml.FullLoader)\n+    assert isinstance(result, dict)\n+    assert 'foo' in result\n+    # The value of 'foo' should be the same dict (recursive reference)\n+    assert result['foo'] is result\n",
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        self.anchor_metadata = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        self.anchor_metadata = {}
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            if anchor in self.anchor_metadata:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                self.anchor_metadata[anchor]['alias_count'] += 1
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            self.anchor_metadata[anchor] = {
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "\\.anchor\\b|anchor=",
+  "path": "/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>18 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:            anchor = event.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:        anchor = event.anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                anchor=anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                flow_style=start_event.flow_style, anchor=anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py:                flow_style=start_event.flow_style, anchor=anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:            start_mark=None, end_mark=None, style=None, anchor=None):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:            start_mark=None, end_mark=None, flow_style=None, anchor=None):
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/nodes.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if self.event.anchor is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        return (isinstance(event, ScalarEvent) and event.anchor is None
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if isinstance(self.event, NodeEvent) and self.event.anchor is not None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:                self.prepared_anchor = self.prepare_anchor(self.event.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:        if self.event.anchor is None:
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/emitter.py:            self.prepared_anchor = self.prepare_anchor(self.event.anchor)
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        self.anchor = anchor
+/tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/events.py:        self.anchor = anchor
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### 💬 Copilot
+
+The failure is isolated to the pure-Python composer path, where anchors are registered too late for self-references.
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `bash`
+
+**Run targeted YAML tests**
+
+$ docker exec bugbash-13efe0fa bash -lc 'cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+Output too large to read at once (37.0 KB). Saved to: /tmp/copilot-tool-output-1776836390424-xyn9r4.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error FAILED
+
+=================================== FAILURES ===================================
+_________________________________ test session _____________
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836390424-xyn9r4.txt.**
+
+/tmp/copilot-tool-output-1776836390424-xyn9r4.txt (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. ============================= test session starts ==============================
+2. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+3. cachedir: .pytest_cache
+4. rootdir: /repo
+5. configfile: pyproject.toml
+6. collecting ... collected 7 items
+7. 
+8. tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error FAILED
+9. 
+10. =================================== FAILURES ===================================
+11. _________________________________ test session _________________________________
+12. 
+13. cls = <class '_pytest.runner.CallInfo'>
+14. func = <function call_and_report.<locals>.<lambda> at 0x7bf94cf30820>
+15. when = 'call'
+16. reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+17. 
+18.     @classmethod
+19.     def from_call(
+20.         cls,
+21.         func: Callable[[], TResult],
+22.         when: Literal["collect", "setup", "call", "teardown"],
+23.         reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+24.     ) -> CallInfo[TResult]:
+25.         """Call func, wrapping the result in a CallInfo.
+26.     
+27.         :param func:
+28.             The function to call. Called without arguments.
+29.         :type func: Callable[[], _pytest.runner.TResult]
+30.         :param when:
+31.             The phase in which the function is called.
+32.         :param reraise:
+33.             Exception or exceptions that shall propagate if raised by the
+34.             function, instead of being wrapped in the CallInfo.
+35.         """
+36.         excinfo = None
+37.         start = timing.time()
+38.         precise_start = timing.perf_counter()
+39.         try:
+40. >           result: TResult | None = func()
+41. 
+42. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:341: 
+43. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+44. 
+45. >       lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+46.     )
+47. 
+48. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:242: 
+49. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+50. 
+51. self = <HookCaller 'pytest_runtest_call'>
+52. kwargs = {'item': <PyYAMLItem duplicate-anchor-2.loader-error>}
+53. firstresult = False
+54. 
+55.     def __call__(self, **kwargs: object) -> Any:
+56.         """Call the hook.
+57.     
+58.         Only accepts keyword arguments, which should match the hook
+59.         specification.
+60.     
+61.         Returns the result(s) of calling all registered plugins, see
+62.         :ref:`calling`.
+63.         """
+64.         assert (
+65.             not self.is_historic()
+66.         ), "Cannot directly call a historic hook - use call_historic instead."
+67.         self._verify_all_args_are_provided(kwargs)
+68.         firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+69.         # Copy because plugins may register other plugins during iteration (#438).
+70. >       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+71. 
+72. /usr/local/lib/python3.8/site-packages/pluggy/_hooks.py:513: 
+73. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+74. 
+75. self = <_pytest.config.PytestPluginManager object at 0x7bf94e699280>
+76. hook_name = 'pytest_runtest_call'
+77. methods = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+78. kwargs = {'item': <PyYAMLItem duplicate-anchor-2.loader-error>}
+79. firstresult = False
+80. 
+81.     def _hookexec(
+82.         self,
+83.         hook_name: str,
+84.         methods: Sequence[HookImpl],
+85.         kwargs: Mapping[str, object],
+86.         firstresult: bool,
+87.     ) -> object | list[object]:
+88.         # called from all hookcaller instances.
+89.         # enable_tracing will set its own wrapping function at self._inner_hookexec
+90. >       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+91. 
+92. /usr/local/lib/python3.8/site-packages/pluggy/_manager.py:120: 
+93. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+94. 
+95. hook_name = 'pytest_runtest_call'
+96. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+97. caller_kwargs = {'item': <PyYAMLItem duplicate-anchor-2.loader-error>}
+98. firstresult = False
+99. 
+100.     def _multicall(
+101.         hook_name: str,
+102.         hook_impls: Sequence[HookImpl],
+103.         caller_kwargs: Mapping[str, object],
+104.         firstresult: bool,
+105.     ) -> object | list[object]:
+106.         """Execute a call into multiple python functions/methods and return the
+107.         result(s).
+108.     
+109.         ``caller_kwargs`` comes from HookCaller.__call__().
+110.         """
+111.         __tracebackhide__ = True
+112.         results: list[object] = []
+113.         exception = None
+114.         only_new_style_wrappers = True
+115.         try:  # run impl and wrapper setup functions in a loop
+116.             teardowns: list[Teardown] = []
+117.             try:
+118.                 for hook_impl in reversed(hook_impls):
+119.                     try:
+120.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+121.                     except KeyError:
+122.                         for argname in hook_impl.argnames:
+123.                             if argname not in caller_kwargs:
+124.                                 raise HookCallError(
+125.                                     f"hook call must provide argument {argname!r}"
+126.                                 )
+127.     
+128.                     if hook_impl.hookwrapper:
+129.                         only_new_style_wrappers = False
+130.                         try:
+131.                             # If this cast is not valid, a type error is raised below,
+132.                             # which is the desired response.
+133.                             res = hook_impl.function(*args)
+134.                             wrapper_gen = cast(Generator[None, Result[object], None], res)
+135.                             next(wrapper_gen)  # first yield
+136.                             teardowns.append((wrapper_gen, hook_impl))
+137.                         except StopIteration:
+138.                             _raise_wrapfail(wrapper_gen, "did not yield")
+139.                     elif hook_impl.wrapper:
+140.                         try:
+141.                             # If this cast is not valid, a type error is raised below,
+142.                             # which is the desired response.
+143.                             res = hook_impl.function(*args)
+144.                             function_gen = cast(Generator[None, object, object], res)
+145.                             next(function_gen)  # first yield
+146.                             teardowns.append(function_gen)
+147.                         except StopIteration:
+148.                             _raise_wrapfail(function_gen, "did not yield")
+149.                     else:
+150.                         res = hook_impl.function(*args)
+151.                         if res is not None:
+152.                             results.append(res)
+153.                             if firstresult:  # halt further impl calls
+154.                                 break
+155.             except BaseException as exc:
+156.                 exception = exc
+157.         finally:
+158.             # Fast path - only new-style wrappers, no Result.
+159.             if only_new_style_wrappers:
+160.                 if firstresult:  # first result hooks return a single value
+161.                     result = results[0] if results else None
+162.                 else:
+163.                     result = results
+164.     
+165.                 # run all wrapper post-yield blocks
+166.                 for teardown in reversed(teardowns):
+167.                     try:
+168.                         if exception is not None:
+169.                             teardown.throw(exception)  # type: ignore[union-attr]
+170.                         else:
+171.                             teardown.send(result)  # type: ignore[union-attr]
+172.                         # Following is unreachable for a well behaved hook wrapper.
+173.                         # Try to force finalizers otherwise postponed till GC action.
+174.                         # Note: close() may raise if generator handles GeneratorExit.
+175.                         teardown.close()  # type: ignore[union-attr]
+176.                     except StopIteration as si:
+177.                         result = si.value
+178.                         exception = None
+179.                         continue
+180.                     except BaseException as e:
+181.                         exception = e
+182.                         continue
+183.                     _raise_wrapfail(teardown, "has second yield")  # type: ignore[arg-type]
+184.     
+185.                 if exception is not None:
+186. >                   raise exception.with_traceback(exception.__traceback__)
+187. 
+188. /usr/local/lib/python3.8/site-packages/pluggy/_callers.py:139: 
+189. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+190. 
+191. hook_name = 'pytest_runtest_call'
+192. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+193. caller_kwargs = {'item': <PyYAMLItem duplicate-anchor-2.loader-error>}
+194. firstresult = False
+195. 
+196.     def _multicall(
+197.         hook_name: str,
+198.         hook_impls: Sequence[HookImpl],
+199.         caller_kwargs: Mapping[str, object],
+200.         firstresult: bool,
+201.     ) -> object | list[object]:
+202.         """Execute a call into multiple python functions/methods and return the
+203.         result(s).
+204.     
+205.         ``caller_kwargs`` comes from HookCaller.__call__().
+206.         """
+207.         __tracebackhide__ = True
+208.         results: list[object] = []
+209.         exception = None
+210.         only_new_style_wrappers = True
+211.         try:  # run impl and wrapper setup functions in a loop
+212.             teardowns: list[Teardown] = []
+213.             try:
+214.                 for hook_impl in reversed(hook_impls):
+215.                     try:
+216.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+217.                     except KeyError:
+218.                         for argname in hook_impl.argnames:
+219.                             if argname not in caller_kwargs:
+220.                                 raise HookCallError(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `bash`
+
+**Check local diff**
+
+$ git --no-pager diff -- lib/yaml/composer.py lib/yaml/nodes.py | cat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### 💬 Copilot
+
+I’m applying the minimal fix now: restore eager anchor registration while keeping the new metadata intact.
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py\n@@\n class Composer:\n@@\n     def compose_document(self):\n@@\n         self.anchor_metadata = {}\n         return node\n+\n+    def anchor_node(self, anchor, node):\n+        if anchor is not None:\n+            self.anchors[anchor] = node\n+            self.anchor_metadata[anchor] = {\n+                'node_type': node.id,\n+                'alias_count': 0,\n+            }\n@@\n         if self.check_event(ScalarEvent):\n             node = self.compose_scalar_node(anchor)\n         elif self.check_event(SequenceStartEvent):\n             node = self.compose_sequence_node(anchor)\n         elif self.check_event(MappingStartEvent):\n             node = self.compose_mapping_node(anchor)\n-        # Centralized anchor registration — register after full node composition\n-        # so that node metadata (anchor name, type) is consistently available.\n-        if anchor is not None:\n-            self.anchors[anchor] = node\n-            self.anchor_metadata[anchor] = {\n-                'node_type': node.id,\n-                'alias_count': 0,\n-            }\n         self.ascend_resolver()\n         return node\n@@\n         if tag is None or tag == '!':\n             tag = self.resolve(ScalarNode, event.value, event.implicit)\n         node = ScalarNode(tag, event.value,\n                 event.start_mark, event.end_mark, style=event.style,\n                 anchor=anchor)\n+        self.anchor_node(anchor, node)\n         return node\n@@\n         if tag is None or tag == '!':\n             tag = self.resolve(SequenceNode, None, start_event.implicit)\n         node = SequenceNode(tag, [],\n                 start_event.start_mark, None,\n                 flow_style=start_event.flow_style, anchor=anchor)\n+        # Register collection anchors before descending so recursive aliases\n+        # can resolve back to the node being composed.\n+        self.anchor_node(anchor, node)\n         index = 0\n         while not self.check_event(SequenceEndEvent):\n             node.value.append(self.compose_node(node, index))\n@@\n         if tag is None or tag == '!':\n             tag = self.resolve(MappingNode, None, start_event.implicit)\n         node = MappingNode(tag, [],\n                 start_event.start_mark, None,\n                 flow_style=start_event.flow_style, anchor=anchor)\n+        # Register collection anchors before descending so recursive aliases\n+        # can resolve back to the node being composed.\n+        self.anchor_node(anchor, node)\n         while not self.check_event(MappingEndEvent):\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo/lib/yaml/composer.py
+```
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `bash`
+
+**Validate recursive YAML fix**
+
+$ docker exec bugbash-13efe0fa bash -lc 'cd /repo && python3 - <<"PY"
+import yaml
+text = "&root\nself: *root\n"
+data = yaml.load(text, Loader=yaml.FullLoader)
+assert data["self"] is data
+print("recursive-load-ok")
+PY
+python3 -m pytest tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive -xvs'
+
+<details>
+<summary>103 lines</summary>
+
+```
+recursive-load-ok
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/legacy_tests/test_yaml.py::test_loader_error::duplicate-anchor-2.loader-error ComposerError: found duplicate anchor 'foo'; first occurrence
+  in "/repo/tests/legacy_tests/data/duplicate-anchor-2.loader-error", line 1, column 1
+second occurrence
+  in "/repo/tests/legacy_tests/data/duplicate-anchor-2.loader-error", line 1, column 16
+PASSED
+tests/legacy_tests/test_yaml.py::test_loader_error_string::duplicate-anchor-2.loader-error ComposerError: found duplicate anchor 'foo'; first occurrence
+  in "<byte string>", line 1, column 1:
+    &foo [1, 2, 3, &foo 4]
+    ^
+second occurrence
+  in "<byte string>", line 1, column 16:
+    &foo [1, 2, 3, &foo 4]
+                   ^
+PASSED
+tests/legacy_tests/test_yaml.py::test_recursive::recursive-dict.recursive VALUE1: {AnInstance(foo={...}, bar={...}): AnInstance(foo={...}, bar={...})}
+VALUE2: {AnInstance(foo={...}, bar={...}): AnInstance(foo={...}, bar={...})}
+OUTPUT1:
+&id001
+? &id002 !!python/object:test_recursive.AnInstance
+  bar: *id001
+  foo: *id001
+: *id002
+
+OUTPUT2:
+&id001
+? &id002 !!python/object:test_recursive.AnInstance
+  bar: *id001
+  foo: *id001
+: *id002
+
+PASSED
+tests/legacy_tests/test_yaml.py::test_recursive::recursive-list.recursive VALUE1: [[...]]
+VALUE2: [[...]]
+OUTPUT1:
+&id001
+- *id001
+
+OUTPUT2:
+&id001
+- *id001
+
+PASSED
+tests/legacy_tests/test_yaml.py::test_recursive::recursive-set.recursive VALUE1: {AnInstance(foo=set(...), bar=set(...)), AnInstance(foo=set(...), bar=set(...))}
+VALUE2: {AnInstance(foo=set(...), bar=set(...)), AnInstance(foo=set(...), bar=set(...))}
+OUTPUT1:
+&id001 !!set
+? !!python/object:test_recursive.AnInstance
+  bar: *id001
+  foo: *id001
+: null
+? !!python/object:test_recursive.AnInstance
+  bar: *id001
+  foo: *id001
+: null
+
+OUTPUT2:
+&id001 !!set
+? !!python/object:test_recursive.AnInstance
+  bar: *id001
+  foo: *id001
+: null
+? !!python/object:test_recursive.AnInstance
+  bar: *id001
+  foo: *id001
+: null
+
+PASSED
+tests/legacy_tests/test_yaml.py::test_recursive::recursive-state.recursive VALUE1: [AnInstanceWithState(foo=[...], bar=[...])]
+VALUE2: [AnInstanceWithState(foo=[...], bar=[...])]
+OUTPUT1:
+&id001
+- !!python/object:test_recursive.AnInstanceWithState
+  attributes:
+  - *id001
+  - *id001
+
+OUTPUT2:
+&id001
+- !!python/object:test_recursive.AnInstanceWithState
+  attributes:
+  - *id001
+  - *id001
+
+PASSED
+tests/legacy_tests/test_yaml.py::test_recursive::recursive-tuple.recursive VALUE1: ([(...)], [[(...)]])
+VALUE2: ([(...)], [[(...)]])
+OUTPUT1:
+&id001 !!python/tuple
+- &id002
+  - *id001
+- - *id002
+
+OUTPUT2:
+&id001 !!python/tuple
+- &id002
+  - *id001
+- - *id002
+
+PASSED
+
+=============================== warnings summary ===============================
+tests/legacy_tests/conftest.py:130
+  /repo/tests/legacy_tests/conftest.py:130: UserWarning: libyaml extension is not available, skipping libyaml tests
+    warnings.warn('libyaml extension is not available, skipping libyaml tests')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 7 passed, 1 warning in 0.04s =========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 49s</sub>
+
+### 💬 Copilot
+
+The regression is fixed and the recursive loader path is behaving normally again.
+
+---
+
+<sub>⏱️ 1m 49s</sub>
+
+### ✅ `sql`
+
+**Complete bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete bugfix todo",
+  "query": "UPDATE todos SET status = 'done', updated_at = CURRENT_TIMESTAMP WHERE id = 'fix-recursive-alias'; SELECT id, status FROM todos WHERE id = 'fix-recursive-alias';"
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. SELECT
+   1 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | fix-recursive-alias | done |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 49s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__anchor-metadata-tracking__logic-algorithm__5a15aaeb_goldeneye_pzas1er3/repo && git --no-pager diff -- lib/yaml/composer.py | cat
+
+<details>
+<summary>65 lines</summary>
+
+```diff
+diff --git a/lib/yaml/composer.py b/lib/yaml/composer.py
+index ae28e7a..dd14fdc 100644
+--- a/lib/yaml/composer.py
++++ b/lib/yaml/composer.py
+@@ -62,6 +62,14 @@ class Composer:
+         self.anchor_metadata = {}
+         return node
+ 
++    def anchor_node(self, anchor, node):
++        if anchor is not None:
++            self.anchors[anchor] = node
++            self.anchor_metadata[anchor] = {
++                'node_type': node.id,
++                'alias_count': 0,
++            }
++
+     def compose_node(self, parent, index):
+         if self.check_event(AliasEvent):
+             event = self.get_event()
+@@ -87,14 +95,6 @@ class Composer:
+             node = self.compose_sequence_node(anchor)
+         elif self.check_event(MappingStartEvent):
+             node = self.compose_mapping_node(anchor)
+-        # Centralized anchor registration — register after full node composition
+-        # so that node metadata (anchor name, type) is consistently available.
+-        if anchor is not None:
+-            self.anchors[anchor] = node
+-            self.anchor_metadata[anchor] = {
+-                'node_type': node.id,
+-                'alias_count': 0,
+-            }
+         self.ascend_resolver()
+         return node
+ 
+@@ -106,6 +106,7 @@ class Composer:
+         node = ScalarNode(tag, event.value,
+                 event.start_mark, event.end_mark, style=event.style,
+                 anchor=anchor)
++        self.anchor_node(anchor, node)
+         return node
+ 
+     def compose_sequence_node(self, anchor):
+@@ -116,6 +117,9 @@ class Composer:
+         node = SequenceNode(tag, [],
+                 start_event.start_mark, None,
+                 flow_style=start_event.flow_style, anchor=anchor)
++        # Register collection anchors before descending so recursive aliases
++        # can resolve back to the node being composed.
++        self.anchor_node(anchor, node)
+         index = 0
+         while not self.check_event(SequenceEndEvent):
+             node.value.append(self.compose_node(node, index))
+@@ -132,6 +136,9 @@ class Composer:
+         node = MappingNode(tag, [],
+                 start_event.start_mark, None,
+                 flow_style=start_event.flow_style, anchor=anchor)
++        # Register collection anchors before descending so recursive aliases
++        # can resolve back to the node being composed.
++        self.anchor_node(anchor, node)
+         while not self.check_event(MappingEndEvent):
+             #key_event = self.peek_event()
+             item_key = self.compose_node(node, None)
+@@ -144,4 +151,3 @@ class Composer:
+         end_event = self.get_event()
+         node.end_mark = end_event.end_mark
+         return node
+-
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### 💬 Copilot
+
+Fixed the recursive-alias regression in `lib/yaml/composer.py`. Anchored nodes are now registered immediately when they’re created, so self-referential YAML structures can resolve `*alias` back to the parent node during composition again, while preserving the newer anchor metadata tracking and existing duplicate-anchor behavior.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
